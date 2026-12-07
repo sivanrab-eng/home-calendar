@@ -1,6 +1,7 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
+  ClientOnly,
   Link,
   createRootRouteWithContext,
   useRouter,
@@ -141,7 +142,11 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      {import.meta.env.BASE_URL === "/home-calendar/" ? (
+        <ClientOnly><Outlet /></ClientOnly>
+      ) : (
+        <Outlet />
+      )}
       <Toaster dir="rtl" position="bottom-center" richColors />
     </QueryClientProvider>
   );
