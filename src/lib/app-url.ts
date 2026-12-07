@@ -1,3 +1,5 @@
+export const PUBLIC_SITE_URL = "https://sivanrab-eng.github.io/home-calendar";
+
 export function getAppPath(path: string): string {
   const base = import.meta.env.BASE_URL || "/";
   const cleanBase = base === "/" ? "" : base.replace(/\/$/, "");
