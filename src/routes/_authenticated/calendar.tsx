@@ -16,8 +16,9 @@ import {
   type ComputedDay,
 } from "@/lib/availability";
 import { buildSharedAppState } from "@/lib/shared-calendar";
-import { PUBLIC_SITE_URL } from "@/lib/app-url";
+import { buildInvitationUrl } from "@/lib/app-url";
 import { AccountHeader } from "@/components/AccountHeader";
+import { InvitationQR } from "@/components/InvitationQR";
 import { CalendarGrid } from "@/components/CalendarGrid";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -137,7 +138,7 @@ function SharedCalendarPage() {
     return result;
   }, [days]);
 
-  const invitationUrl = data?.inviteToken ? `${PUBLIC_SITE_URL}/invite/${data.inviteToken}` : "";
+  const invitationUrl = data?.inviteToken ? buildInvitationUrl(data.inviteToken) : "";
 
   const copyInvitation = async () => {
     try {
@@ -290,12 +291,20 @@ function SharedCalendarPage() {
             יופיע כאן.
           </p>
           {invitationUrl && (
-            <div
-              dir="ltr"
-              className="mt-5 break-all rounded-xl bg-muted p-3 text-left text-xs text-muted-foreground"
-            >
-              {invitationUrl}
-            </div>
+            <>
+              <div className="mt-6 flex justify-center">
+                <InvitationQR url={invitationUrl} />
+              </div>
+              <p className="mt-2 text-xs text-muted-foreground">
+                סרקו את הקוד עם מצלמת הטלפון של האדם השני — הוא ייפתח ישירות על ההזמנה.
+              </p>
+              <div
+                dir="ltr"
+                className="mt-4 break-all rounded-xl bg-muted p-3 text-left text-xs text-muted-foreground"
+              >
+                {invitationUrl}
+              </div>
+            </>
           )}
           <div className="mt-5 grid gap-2 sm:grid-cols-2">
             <Button type="button" size="lg" onClick={shareOnWhatsApp} disabled={!invitationUrl}>

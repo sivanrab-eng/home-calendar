@@ -10,6 +10,10 @@ export function getAbsoluteAppUrl(path: string): string {
   return `${window.location.origin}${getAppPath(path)}`;
 }
 
+export function buildInvitationUrl(token: string): string {
+  return `${PUBLIC_SITE_URL}/invite/${token}`;
+}
+
 export function getSafeRedirect(value: unknown): string {
   if (
     typeof value !== "string" ||
