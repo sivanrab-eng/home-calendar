@@ -16,7 +16,7 @@ import {
   type ComputedDay,
 } from "@/lib/availability";
 import { buildSharedAppState } from "@/lib/shared-calendar";
-import { getAbsoluteAppUrl } from "@/lib/app-url";
+import { PUBLIC_SITE_URL } from "@/lib/app-url";
 import { AccountHeader } from "@/components/AccountHeader";
 import { CalendarGrid } from "@/components/CalendarGrid";
 import { Button } from "@/components/ui/button";
@@ -137,7 +137,7 @@ function SharedCalendarPage() {
     return result;
   }, [days]);
 
-  const invitationUrl = data?.inviteToken ? getAbsoluteAppUrl(`/invite/${data.inviteToken}`) : "";
+  const invitationUrl = data?.inviteToken ? `${PUBLIC_SITE_URL}/invite/${data.inviteToken}` : "";
 
   const copyInvitation = async () => {
     try {
