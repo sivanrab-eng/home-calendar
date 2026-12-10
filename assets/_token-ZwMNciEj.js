@@ -1,0 +1,1 @@
+import{i as e,n as t,t as n}from"./jsx-runtime-Cltr0gcK.js";import{t as r}from"./GuestCalendar-CycZpE_g.js";import{t as i}from"./index-Bh23eACC.js";var a=e(t()),o=n();function s(){let{token:e}=i.useParams();return(0,o.jsx)(a.Suspense,{fallback:(0,o.jsx)(`p`,{className:`p-8 text-center`,children:`פותחים את הלוח...`}),children:(0,o.jsx)(r,{token:e},e)})}export{s as component};

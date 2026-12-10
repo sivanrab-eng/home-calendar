@@ -1,1 +1,0 @@
-import{r as e}from"./useRouter-Dpb7RwMI.js";import{i as t}from"./index-BINjDaDa.js";var n=e();function r(){return(0,n.jsx)(t,{initialMode:`signup`,redirectTo:`/onboarding`})}export{r as component};
